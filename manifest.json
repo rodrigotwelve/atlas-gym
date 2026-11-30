@@ -1,0 +1,18 @@
+{
+  "name": "Iron Tunnel — Protocolo 90 Dias",
+  "short_name": "Iron Tunnel",
+  "description": "Modo Tunel Anti-Distracao para Musculacao (Upper/Lower 1,98m)",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
