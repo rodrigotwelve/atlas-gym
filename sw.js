@@ -1,11 +1,11 @@
-const CACHE_NAME = 'iron-tunnel-v6';
+const CACHE_NAME = 'iron-tunnel-v7';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
       cache
-        .addAll(['./', './index.html', './manifest.json', './assets/app-v6.js', './assets/app-v6.css'])
+        .addAll(['./', './index.html', './manifest.json', './assets/app-v7.js', './assets/app-v7.css'])
         .catch(() => {})
     )
   );
