@@ -1,29 +1,31 @@
-const CACHE_NAME = 'iron-tunnel-v4';
+const CACHE_NAME = 'iron-tunnel-v5';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(['./', './index.html', './manifest.json', './assets/app.js', './assets/app.css']).catch(() => {})
+      cache
+        .addAll(['./', './index.html', './manifest.json', './assets/app-v5.js', './assets/app-v5.css'])
+        .catch(() => {})
     )
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Network-First: garante sempre a versao mais recente online, com fallback offline no cache
+  // Network-First com cache: 'no-cache' para ignorar max-age=600 do CDN do GitHub Pages
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
